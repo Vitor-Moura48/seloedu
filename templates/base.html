@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='custom.    ')}}">
+</head>
+<body>
+    <header>
+        {% if current_user.is authenticated %}
+            <nav>
+                <a hred="{{ url_for('dashboard') }}"></a>
+            </nav>
+    </header>
+</body>
+</html>
