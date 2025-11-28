@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Detalhes do Treinamento: {{ treinamento.nome }}</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ treinamento.nome }}</h5>
+            <p class="card-text">{{ treinamento.descricao }}</p>
+            <p class="card-text"><small class="text-muted">Início: {{ treinamento.data_inicio.strftime('%d/%m/%Y %H:%M') }}</small></p>
+            {% if treinamento.data_fim %}
+                <p class="card-text"><small class="text-muted">Fim: {{ treinamento.data_fim.strftime('%d/%m/%Y %H:%M') }}</small></p>
+            {% endif %}
+            {% if treinamento.coordenador %}
+                <p class="card-text"><small class="text-muted">Coordenador: {{ treinamento.coordenador.nome }}</small></p>
+            {% endif %}
+
+            {% if current_user.role == 'coordenador' and current_user.id == treinamento.coordenador_id %}
+                <a href="{{ url_for('treinamento.editar', id=treinamento.id) }}" class="btn btn-warning">Editar Treinamento</a>
+                <form action="{{ url_for('treinamento.deletar', id=treinamento.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja deletar este treinamento?');">Deletar Treinamento</button>
+                </form>
+            {% endif %}
+            <a href="{{ url_for('treinamento.listar_turmas', treinamento_id=treinamento.id) }}" class="btn btn-info">Ver Turmas</a>
+            <a href="{{ url_for('treinamento.listar') }}" class="btn btn-secondary">Voltar para a Lista</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Vincular Alunos à Turma #{{ turma.id }}</h1>
+    <h2>Treinamento: {{ turma.treinamento.nome }}</h2>
+
+    {% if alunos_disponiveis %}
+        <form method="POST">
+            <div class="form-group">
+                <label for="alunos_selecionados">Alunos Disponíveis:</label>
+                <select multiple class="form-control" id="alunos_selecionados" name="alunos_selecionados[]">
+                    {% for aluno in alunos_disponiveis %}
+                        <option value="{{ aluno.id }}">{{ aluno.nome }} ({{ aluno.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Vincular Selecionados</button>
+        </form>
+    {% else %}
+        <p>Não há alunos disponíveis para vincular a esta turma.</p>
+    {% endif %}
+
+    <h3 class="mt-4">Alunos já Vinculados:</h3>
+    {% if turma.alunos.all() %}
+        <ul class="list-group">
+            {% for aluno in turma.alunos %}
+                <li class="list-group-item">{{ aluno.nome }} ({{ aluno.email }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum aluno vinculado a esta turma ainda.</p>
+    {% endif %}
+
+    <a href="{{ url_for('treinamento.listar_turmas', treinamento_id=turma.treinamento_id) }}" class="btn btn-secondary mt-3">Voltar para Turmas</a>
+{% endblock %}

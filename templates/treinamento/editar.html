@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Editar Treinamento: {{ treinamento.nome }}</h1>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="nome">Nome do Treinamento</label>
+            <input type="text" class="form-control" id="nome" name="nome" value="{{ treinamento.nome }}" required>
+        </div>
+        <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <textarea class="form-control" id="descricao" name="descricao" rows="3">{{ treinamento.descricao }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="data_inicio">Data de Início</label>
+            <input type="datetime-local" class="form-control" id="data_inicio" name="data_inicio" value="{{ treinamento.data_inicio.strftime('%Y-%m-%dT%H:%M') }}" required>
+        </div>
+        <div class="form-group">
+            <label for="data_fim">Data de Fim</label>
+            <input type="datetime-local" class="form-control" id="data_fim" name="data_fim" value="{% if treinamento.data_fim %}{{ treinamento.data_fim.strftime('%Y-%m-%dT%H:%M') }}{% endif %}">
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        <a href="{{ url_for('treinamento.detalhes', id=treinamento.id) }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

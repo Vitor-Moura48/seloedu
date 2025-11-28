@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Turmas para o Treinamento: {{ treinamento.nome }}</h1>
+
+    <a href="{{ url_for('treinamento.listar') }}" class="btn btn-secondary mb-3">Voltar para Treinamentos</a>
+
+    {% if current_user.role == 'coordenador' %}
+        {# Adicionar botão para criar nova turma, se necessário #}
+        {# <a href="{{ url_for('turma.nova', treinamento_id=treinamento.id) }}" class="btn btn-primary mb-3">Criar Nova Turma</a> #}
+    {% endif %}
+
+    {% if turmas %}
+        <ul class="list-group">
+            {% for turma in turmas %}
+                <li class="list-group-item">
+                    <h5>Turma #{{ turma.id }}</h5>
+                    <p>Vagas: {{ turma.vagas }}</p>
+                    <p>Matriculados: {{ turma.matriculados }}</p>
+                    <p>Início: {{ turma.data_inicio.strftime('%d/%m/%Y') }}</p>
+                    <a href="{{ url_for('treinamento.vincular', turma_id=turma.id) }}" class="btn btn-sm btn-success">Vincular Alunos</a>
+                    {# Adicionar botões para editar/deletar turma, se necessário #}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhuma turma encontrada para este treinamento.</p>
+    {% endif %}
+{% endblock %}

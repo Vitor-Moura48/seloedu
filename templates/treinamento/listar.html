@@ -4,22 +4,27 @@
     <h1>Treinamentos</h1>
 
     {% if current_user.role == 'coordenador' %}
-        <a href="{{ url_for('treinamento.novo') }}">Novo Treinamento</a>
+        <a href="{{ url_for('treinamento.novo') }}" class="btn btn-primary mb-3">Novo Treinamento</a>
     {% endif %}
 
-    <ul>
+    <ul class="list-group">
         {% for treinamento in treinamentos %}
-            <li>
-                <strong>{{ treinamento.nome }}</strong>
+            <li class="list-group-item">
+                <h5><a href="{{ url_for('treinamento.detalhes', id=treinamento.id) }}">{{ treinamento.nome }}</a></h5>
                 <p>{{ treinamento.descricao }}</p>
                 <small>Início: {{ treinamento.data_inicio.strftime('%d/%m/%Y %H:%M') }}</small>
                 {% if treinamento.data_fim %}
                     <small>Fim: {{ treinamento.data_fim.strftime('%d/%m/%Y %H:%M') }}</small>
                 {% endif %}
-                <small>Coordenador: {{ treinamento.coordenador.nome }}</small>
+                {% if treinamento.coordenador %}
+                    <small>Coordenador: {{ treinamento.coordenador.nome }}</small>
+                {% endif %}
+                <div class="mt-2">
+                    <a href="{{ url_for('treinamento.listar_turmas', treinamento_id=treinamento.id) }}" class="btn btn-sm btn-info">Ver Turmas</a>
+                </div>
             </li>
         {% else %}
-            <li>Nenhum treinamento encontrado.</li>
+            <li class="list-group-item">Nenhum treinamento encontrado.</li>
         {% endfor %}
     </ul>
 {% endblock %}
